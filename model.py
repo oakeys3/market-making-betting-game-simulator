@@ -15,8 +15,33 @@ def expected_value(values, probabilities):
     
     return ev
 
-# Step 2 - one_reroll_die_value (not yet solved)
-# TODO: implement
+# Step 2 - one_reroll_die_value
+def one_reroll_die_value(sides):
+
+    values = [i for i in range(1, sides+1)]
+    probs = [1/sides] * sides
+    ev = expected_value(values, probs)
+    reroll = []
+
+    ev_cutoff = int(ev // 1)
+    exp_win = 0
+
+    for i in range(sides):
+        if values[i] < ev:
+            exp_win += ev
+        else:
+            exp_win += values[i]
+
+    res = {}
+
+    res['value'] = exp_win/sides
+
+    if sides == 1:
+        ev_cutoff = 0
+        
+    res['reroll_faces'] = values[:ev_cutoff]
+
+    return res
 
 # Step 3 - pay_per_reroll_die_game (not yet solved)
 # TODO: implement
