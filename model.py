@@ -152,8 +152,14 @@ def inventory_skewed_quotes(fair_value, spread_width, inventory, skew_strength):
         'ask': ask
     }
 
-# Step 11 - update_fair_value_from_trade (not yet solved)
-# TODO: implement
+# Step 11 - update_fair_value_from_trade
+def update_fair_value_from_trade(fair_value, side, bid, ask, adjustment):
+    c = 1
+
+    if side == 'buy':
+        return fair_value + adjustment * c
+    else:
+        return fair_value - adjustment * c
 
 # Step 12 - update_remaining_card_value (not yet solved)
 # TODO: implement
