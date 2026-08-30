@@ -59,8 +59,31 @@ def pay_per_reroll_die_game(sides, reroll_cost):
 
     return {'threshold': thresh, 'value': max_val}
 
-# Step 4 - red_black_card_game_value (not yet solved)
-# TODO: implement
+# Step 4 - red_black_card_game_value
+from functools import lru_cache
+import time
+
+def red_black_card_game_value(num_red, num_black):
+    @lru_cache(maxsize=None)
+    def helper(r, b):
+        if r == 0:
+            return 0
+        if b == 0:
+            return float(r)
+
+        p_red = r / (r+b)
+        p_black = b / (r+b)
+
+        expected_draw = p_red * (1 + helper(r-1, b)) + p_black * (-1 + helper(r, b-1))
+
+        return max(0.0, expected_draw)
+
+    cont = helper(num_red, num_black)
+
+    return {
+        'value': cont, 
+        'stop_now': cont <= 0.0
+        }
 
 # Step 5 - make_quotes (not yet solved)
 # TODO: implement
