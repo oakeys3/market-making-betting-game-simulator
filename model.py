@@ -43,8 +43,21 @@ def one_reroll_die_value(sides):
 
     return res
 
-# Step 3 - pay_per_reroll_die_game (not yet solved)
-# TODO: implement
+# Step 3 - pay_per_reroll_die_game
+def pay_per_reroll_die_game(sides, reroll_cost):
+    max_val = 0
+    thresh = 0
+    
+    def ev_reroll(thresh):
+        return (thresh + sides) / 2 - ((thresh - 1) / (sides - thresh + 1)) * reroll_cost
+
+    for i in range(1, sides + 1):
+        val = ev_reroll(i)
+        if val > max_val:
+            max_val = val
+            thresh = i
+
+    return {'threshold': thresh, 'value': max_val}
 
 # Step 4 - red_black_card_game_value (not yet solved)
 # TODO: implement
