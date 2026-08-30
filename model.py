@@ -123,8 +123,12 @@ def adverse_selection_loss(fair_value, bid, ask, informed_values, informed_proba
     
     return res
 
-# Step 9 - uncertainty_spread (not yet solved)
-# TODO: implement
+# Step 9 - uncertainty_spread
+def uncertainty_spread(base_spread, uncertainty):
+    """Return a spread width >= base_spread that grows with uncertainty."""
+    c = 1
+
+    return base_spread + uncertainty * c
 
 # Step 10 - inventory_skewed_quotes (not yet solved)
 # TODO: implement
