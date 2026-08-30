@@ -130,8 +130,27 @@ def uncertainty_spread(base_spread, uncertainty):
 
     return base_spread + uncertainty * c
 
-# Step 10 - inventory_skewed_quotes (not yet solved)
-# TODO: implement
+# Step 10 - inventory_skewed_quotes
+def inventory_skewed_quotes(fair_value, spread_width, inventory, skew_strength):
+    base_bid = fair_value - spread_width/2
+    base_ask = fair_value + spread_width/2
+
+    c = abs(inventory)
+
+    if inventory > 0:
+        bid  = base_bid - skew_strength * c 
+        ask = base_ask
+    elif inventory < 0:
+        ask = base_ask + skew_strength * c 
+        bid = base_bid
+    else:
+        bid = base_bid
+        ask = base_ask
+
+    return {
+        'bid': bid,
+        'ask': ask
+    }
 
 # Step 11 - update_fair_value_from_trade (not yet solved)
 # TODO: implement
