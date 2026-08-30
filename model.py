@@ -161,8 +161,30 @@ def update_fair_value_from_trade(fair_value, side, bid, ask, adjustment):
     else:
         return fair_value - adjustment * c
 
-# Step 12 - update_remaining_card_value (not yet solved)
-# TODO: implement
+# Step 12 - update_remaining_card_value
+def update_remaining_card_value(remaining_counts, revealed_value):
+    if remaining_counts[revealed_value] == 1:
+        del remaining_counts[revealed_value]
+    else:
+        remaining_counts[revealed_value] -= 1
+
+    total = 0
+    for val in remaining_counts.values():
+        total += val 
+    
+    values = []
+    probs = []
+
+    for card, count in remaining_counts.items():
+        values.append(card)
+        probs.append(count/total)
+
+    ev = expected_value(values, probs)
+
+    return {
+        'remaining_counts': remaining_counts,
+        'expected_value': ev
+    }
 
 # Step 13 - run_market_making_episode (not yet solved)
 # TODO: implement
