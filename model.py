@@ -92,8 +92,18 @@ def make_quotes(fair_value, spread_width):
         'ask': fair_value + spread_width / 2
     }
 
-# Step 6 - execute_trade (not yet solved)
-# TODO: implement
+# Step 6 - execute_trade
+def execute_trade(state, side, bid, ask, size=1):
+    if side == 'buy':
+        return {
+            'cash': state['cash'] + size * ask,
+            'inventory': state['inventory'] + -1.0 * size
+        }
+    else:
+        return {
+            'cash': state['cash'] - size * bid,
+            'inventory': state['inventory'] + float(size)
+        }
 
 # Step 7 - mark_to_market_pnl (not yet solved)
 # TODO: implement
