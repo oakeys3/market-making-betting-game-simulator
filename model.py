@@ -186,8 +186,60 @@ def update_remaining_card_value(remaining_counts, revealed_value):
         'expected_value': ev
     }
 
-# Step 13 - run_market_making_episode (not yet solved)
-# TODO: implement
+# Step 13 - run_market_making_episode
+def run_market_making_episode(true_value, counterparty_sides, initial_fair_value, config):
+    # TODO: loop over counterparty_sides, quote, trade, update beliefs, then settle at true_value.
+    initial_quote = make_quotes(initial_fair_value, config['base_spread'])
+
+    bid = initial_quote['bid']
+    ask = initial_quote['ask']
+
+    state = {
+        'cash': 0,
+        'inventory': 0
+    }
+
+    fair_value = initial_fair_value
+
+    spread = config['base_spread']
+
+    skew = config['skew_strength']
+    uncertainty = config['uncertainty']
+    belief_adj = config['belief_adjustment']
+
+    history = []
+
+    for side in counterparty_sides:
+
+        state = execute_trade(state, side, bid, ask)
+
+        spread = uncertainty_spread(spread, uncertainty)
+
+        fair_value = update_fair_value_from_trade(fair_value, side, bid, ask, belief_adj)
+
+        skewed_quote = inventory_skewed_quotes(fair_value, spread, state['inventory'], skew)
+        bid = skewed_quote['bid']
+        ask = skewed_quote['ask']
+
+        round_dict = {
+            'bid': bid,
+            'ask': ask,
+            'side': side,
+            'cash': state['cash'],
+            'inventory': state['inventory'],
+            'fair_value': fair_value
+        }
+        history.append(round_dict)
+
+    pnl = mark_to_market_pnl(state['cash'], state['inventory'], true_value)
+
+    return {
+        'cash': state['cash'],
+        'inventory': state['inventory'],
+        'pnl': pnl,
+        'fair_value': fair_value,
+        'history': history
+    }
 
 # Step 14 - summarize_episode_pnls (not yet solved)
 # TODO: implement
