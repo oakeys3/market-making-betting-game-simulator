@@ -241,6 +241,24 @@ def run_market_making_episode(true_value, counterparty_sides, initial_fair_value
         'history': history
     }
 
-# Step 14 - summarize_episode_pnls (not yet solved)
-# TODO: implement
+# Step 14 - summarize_episode_pnls
+import numpy as np
+
+def summarize_episode_pnls(pnls):
+    if len(pnls) == 0:
+        return {
+            'mean': 0,
+            'std': 0,
+            'worst': 0
+        }
+
+    mean = sum(pnls) / len(pnls)
+    std = np.std(pnls)
+    worst = min(pnls)
+
+    return {
+        'mean': mean,
+        'std': std, 
+        'worst': worst
+    }
 
